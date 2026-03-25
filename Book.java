@@ -1,38 +1,25 @@
-public class Book{
+import java.io.Serializable;
+
+/**
+ * Represents a book in the library.
+ */
+public class Book implements Serializable {
+    private String bookId;
     private String title;
-    private String isbn;
     private String author;
-    private boolean isavailable;
-    public Book(String title,String isbn,String author){
-        this.title=title;
-        this.isbn=isbn;
-        this.author=author;
-        this.isavailable=true;
+
+    public Book(String bookId, String title, String author) {
+        this.bookId = bookId;
+        this.title = title;
+        this.author = author;
     }
-    public boolean borrow(){
-        if(!isavailable){
-            return false;
-        }
-        isavailable=false;
-        return true;
-    }
-    public boolean returnb(){
-        if(isavailable){
-            return false;
-        }
-        isavailable=true;
-        return true;
-    }
-    public String getTitle(){
-        return title;
-    }
-    public String getId(){
-        return isbn;
-    }
-    public String getAuthor(){
-        return author;
-    }
-    public boolean isavailable(){
-        return isavailable;
+
+    public String getBookId() { return bookId; }
+    public String getTitle() { return title; }
+    public String getAuthor() { return author; }
+
+    @Override
+    public String toString() {
+        return bookId + " - " + title + " by " + author;
     }
 }

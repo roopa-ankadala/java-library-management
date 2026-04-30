@@ -1,78 +1,59 @@
-import java.util.ArrayList;
+
 import java.util.List;
 
-/**
- * Provides operations for managing books and members in the library.
- */
 public class LibraryService {
     private List<Book> books;
     private List<Member> members;
+
     public LibraryService(List<Book> books, List<Member> members) {
-    this.books = books;
-    this.members = members;
+        this.books = books;
+        this.members = members;
     }
 
-    // Book operations
-    public boolean addBook(Book book) {
-        for (Book b : books) {
-            if (b.getBookId().equals(book.getBookId())) {
-                System.out.println("Duplicate Book ID. Cannot add.");
-                return false;
-            }
+    public boolean addBook(Book book) { 
+         for (Book b : books) {
+        if (b.getBookId().equals(book.getBookId())) {
+            System.out.println("Duplicate Book ID. Cannot add.");
+            return false;
         }
-        books.add(book);
-        return true;
     }
-
-    public List<Book> getBooks() { return books; }
-
-    // Member operations
+    books.add(book);
+    return true;
+    }
     public boolean addMember(Member member) {
-        for (Member m : members) {
-            if (m.getMemberId().equals(member.getMemberId())) {
-                System.out.println("Duplicate Member ID. Cannot add.");
-                return false;
+                for (Member m : members) {
+                if (m.getMemberId().equals(member.getMemberId())) {
+                    System.out.println("Duplicate Member ID. Cannot add.");
+                    return false;
+                }
             }
+            members.add(member);
+            return true;
         }
-        members.add(member);
-        return true;
-    }
-
+    public List<Book> getBooks() { return books; }
     public List<Member> getMembers() { return members; }
 
-    public Member findMemberById(String id) {
-        for (Member m : members) {
-            if (m.getMemberId().equals(id)) return m;
-        }
+    public Book findBookById(String bookId) {
+        for (Book b : books) if (b.getBookId().equals(bookId)) return b;
         return null;
     }
 
-    public Book findBookById(String id) {
-        for (Book b : books) {
-            if (b.getBookId().equals(id)) return b;
-        }
+    public Member findMemberById(String memberId) {
+        for (Member m : members) if (m.getMemberId().equals(memberId)) return m;
         return null;
     }
 
     public boolean borrowBook(String memberId, String bookId) {
         Member member = findMemberById(memberId);
         Book book = findBookById(bookId);
-        if (member == null || book == null) {
-            System.out.println("Invalid Member ID or Book ID.");
-            return false;
-        }
-        member.borrowBook(book);
-        return true;
+        if (member == null || book == null) return false;
+        return member.borrowBook(book);
     }
 
     public boolean returnBook(String memberId, String bookId) {
         Member member = findMemberById(memberId);
         Book book = findBookById(bookId);
-        if (member == null || book == null) {
-            System.out.println("Invalid Member ID or Book ID.");
-            return false;
-        }
-        member.returnBook(book);
-        return true;
+        if (member == null || book == null) return false;
+        return member.returnBook(book);
     }
 }

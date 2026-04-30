@@ -39,9 +39,17 @@ public class LibraryGUI extends JFrame {
             String bookId = JOptionPane.showInputDialog("Enter Book ID:");
             String title = JOptionPane.showInputDialog("Enter Title:");
             String author = JOptionPane.showInputDialog("Enter Author:");
-            library.addBook(new Book(bookId, title, author));
-            FileHandler.saveBooks(library.getBooks());
-            JOptionPane.showMessageDialog(this, "Book added!");
+
+            if (bookId != null && !bookId.trim().isEmpty() &&
+                title != null && !title.trim().isEmpty() &&
+                author != null && !author.trim().isEmpty()) {
+
+                library.addBook(new Book(bookId.trim(), title.trim(), author.trim()));
+                FileHandler.saveBooks(library.getBooks());
+                JOptionPane.showMessageDialog(this, "Book added!");
+            } else {
+                JOptionPane.showMessageDialog(this, "Invalid input. Book not added.");
+            }
         });
 
         viewBooksBtn.addActionListener(e -> {
@@ -53,9 +61,16 @@ public class LibraryGUI extends JFrame {
         addMemberBtn.addActionListener(e -> {
             String memberId = JOptionPane.showInputDialog("Enter Member ID:");
             String name = JOptionPane.showInputDialog("Enter Name:");
-            library.addMember(new Member(memberId, name));
-            FileHandler.saveMembers(library.getMembers());
-            JOptionPane.showMessageDialog(this, "Member added!");
+
+            if (memberId != null && !memberId.trim().isEmpty() &&
+                name != null && !name.trim().isEmpty()) {
+
+                library.addMember(new Member(memberId.trim(), name.trim()));
+                FileHandler.saveMembers(library.getMembers());
+                JOptionPane.showMessageDialog(this, "Member added!");
+            } else {
+                JOptionPane.showMessageDialog(this, "Invalid input. Member not added.");
+            }
         });
 
         viewMembersBtn.addActionListener(e -> {
@@ -67,22 +82,32 @@ public class LibraryGUI extends JFrame {
         borrowBookBtn.addActionListener(e -> {
             String memberId = JOptionPane.showInputDialog("Enter Member ID:");
             String bookId = JOptionPane.showInputDialog("Enter Book ID:");
-            if (library.borrowBook(memberId, bookId)) {
-                FileHandler.saveMembers(library.getMembers());
-                JOptionPane.showMessageDialog(this, "Book borrowed!");
+            if (memberId != null && !memberId.trim().isEmpty() &&
+                bookId != null && !bookId.trim().isEmpty()) {
+                if (library.borrowBook(memberId.trim(), bookId.trim())) {
+                    FileHandler.saveMembers(library.getMembers());
+                    JOptionPane.showMessageDialog(this, "Book borrowed!");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Borrow failed.");
+                }
             } else {
-                JOptionPane.showMessageDialog(this, "Borrow failed.");
+                JOptionPane.showMessageDialog(this, "Invalid input. Borrow failed.");
             }
         });
 
         returnBookBtn.addActionListener(e -> {
             String memberId = JOptionPane.showInputDialog("Enter Member ID:");
             String bookId = JOptionPane.showInputDialog("Enter Book ID:");
-            if (library.returnBook(memberId, bookId)) {
-                FileHandler.saveMembers(library.getMembers());
-                JOptionPane.showMessageDialog(this, "Book returned!");
+            if (memberId != null && !memberId.trim().isEmpty() &&
+                bookId != null && !bookId.trim().isEmpty()) {
+                if (library.returnBook(memberId.trim(), bookId.trim())) {
+                    FileHandler.saveMembers(library.getMembers());
+                    JOptionPane.showMessageDialog(this, "Book returned!");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Return failed.");
+                }
             } else {
-                JOptionPane.showMessageDialog(this, "Return failed.");
+                JOptionPane.showMessageDialog(this, "Invalid input. Return failed.");
             }
         });
 
